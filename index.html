@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mohib Khan — Senior AI/ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#020609;
+  --bg2:#050e18;
+  --g:#00c98a;
+  --g2:#008f62;
+  --gd:rgba(0,201,138,.13);
+  --gg:rgba(0,201,138,.38);
+  --gl:rgba(0,201,138,.16);
+  --blue:#0af;
+  --text:#e2f0ff;
+  --muted:rgba(226,240,255,.4);
+  --faint:rgba(226,240,255,.06);
+  --bebas:'Bebas Neue',sans-serif;
+  --coro:'Cormorant Garamond',serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);overflow-x:hidden;cursor:none;}
+
+/* ═══ CURSOR ═══════════════════════════════════════ */
+#dot{position:fixed;width:8px;height:8px;background:var(--g);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .2s;}
+#ring{position:fixed;width:32px;height:32px;border:1px solid var(--g);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;transition:width .3s,height .3s;}
+
+/* ═══ CANVAS ════════════════════════════════════════ */
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* ═══ GRAIN ════════════════════════════════════════ */
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4;}
+
+/* ═══ NAV ════════════════════════════════════════════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:rgba(2,6,9,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--gl);}
+.logo{font-family:var(--bebas);font-size:28px;letter-spacing:3px;color:var(--g);text-decoration:none;}
+.nav-c{display:flex;align-items:center;gap:8px;}
+.nl a{color:var(--muted);text-decoration:none;font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 0;position:relative;transition:color .2s;}
+.nl{display:flex;gap:32px;margin-right:32px;}
+.nl a::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:1px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.nl a:hover{color:var(--g);}
+.nl a:hover::after{transform:scaleX(1);}
+.nb{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gl);color:var(--muted);cursor:none;transition:all .2s;}
+.nb:hover{border-color:var(--g);color:var(--g);}
+.nb.fill{background:var(--g);color:var(--bg);border-color:var(--g);}
+.nb.fill:hover{background:var(--g2);}
+
+/* ═══ HERO ═══════════════════════════════════════════ */
+.hero{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;padding-top:68px;}
+.hero-div{background:linear-gradient(to bottom,transparent,var(--gl) 25%,var(--gl) 75%,transparent);}
+.hero-l{padding:80px 64px;display:flex;flex-direction:column;justify-content:center;}
+.hero-r{padding:80px 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--gl);padding:6px 14px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);margin-bottom:32px;width:fit-content;opacity:0;animation:up .6s .1s forwards;}
+.bpulse{width:6px;height:6px;background:var(--g);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--gg)}50%{box-shadow:0 0 0 7px transparent}}
+
+.hname{font-family:var(--bebas);font-size:clamp(72px,9vw,130px);line-height:.88;letter-spacing:4px;margin-bottom:16px;opacity:0;animation:up .6s .2s forwards;}
+.hname span{display:block;color:var(--g);-webkit-text-stroke:0px;text-shadow:0 0 60px rgba(0,201,138,.4);}
+
+.hsub{font-family:var(--coro);font-size:clamp(16px,1.8vw,22px);font-style:italic;font-weight:300;color:var(--muted);margin-bottom:28px;letter-spacing:.04em;opacity:0;animation:up .6s .3s forwards;}
+
+.hdesc{font-size:12px;line-height:2;color:var(--muted);max-width:420px;margin-bottom:40px;border-left:2px solid var(--gl);padding-left:18px;opacity:0;animation:up .6s .4s forwards;}
+
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;opacity:0;animation:up .6s .5s forwards;}
+.hbtn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-decoration:none;cursor:none;transition:all .25s;}
+.hbtn-g{background:var(--g);color:var(--bg);font-weight:600;}
+.hbtn-g:hover{background:var(--g2);transform:translateY(-3px);box-shadow:0 20px 48px var(--gg);}
+.hbtn-o{border:1px solid var(--gl);color:var(--text);}
+.hbtn-o:hover{border-color:var(--g);color:var(--g);transform:translateY(-3px);}
+.hbtn-li{border:1px solid rgba(0,170,255,.3);color:var(--blue);}
+.hbtn-li:hover{background:rgba(0,170,255,.1);transform:translateY(-3px);}
+
+/* ─── HERO RIGHT ─ rings + card ─────────────────── */
+.rings-wrap{position:relative;width:320px;height:320px;display:flex;align-items:center;justify-content:center;}
+.rr{position:absolute;border-radius:50%;border:1px solid var(--gl);top:50%;left:50%;transform:translate(-50%,-50%);}
+.rr:nth-child(1){width:130px;height:130px;animation:spin 12s linear infinite;}
+.rr:nth-child(2){width:210px;height:210px;animation:spin 22s linear infinite reverse;border-style:dashed;opacity:.5;}
+.rr:nth-child(3){width:290px;height:290px;animation:spin 35s linear infinite;opacity:.3;}
+.rr:nth-child(4){width:370px;height:370px;animation:spin 50s linear infinite reverse;opacity:.15;border-style:dotted;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.rr::before{content:'';position:absolute;width:7px;height:7px;background:var(--g);border-radius:50%;top:-3.5px;left:calc(50% - 3.5px);box-shadow:0 0 14px var(--gg);}
+.rr:nth-child(2)::before{background:var(--blue);box-shadow:0 0 14px rgba(0,170,255,.5);}
+.center-orb{position:absolute;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,138,.25),transparent 70%);border:1px solid var(--gl);display:flex;align-items:center;justify-content:center;font-family:var(--bebas);font-size:12px;letter-spacing:2px;color:var(--g);animation:breathe 4s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+
+/* Terminal */
+.term{width:100%;max-width:360px;background:rgba(5,14,24,.97);border:1px solid var(--gl);box-shadow:0 0 80px rgba(0,201,138,.06),0 40px 80px rgba(0,0,0,.7);opacity:0;animation:up .7s .8s forwards;}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 16px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--gl);}
+.td{width:8px;height:8px;border-radius:50%;}
+.tl{font-size:9px;color:var(--muted);margin-left:8px;letter-spacing:.1em;}
+.term-body{padding:18px 20px;font-size:11px;line-height:2.2;}
+.tp{color:var(--g)}.tc{color:var(--text)}.to{color:var(--muted);padding-left:12px;display:block}.tg{color:var(--g)}.tb{color:var(--blue)}
+.cur{display:inline-block;width:7px;height:13px;background:var(--g);vertical-align:middle;animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0}}
+
+/* ═══ MARQUEE ════════════════════════════════════════ */
+.mq{position:relative;z-index:2;overflow:hidden;border-top:1px solid var(--gl);border-bottom:1px solid var(--gl);}
+.mq-row{display:flex;padding:14px 0;background:linear-gradient(90deg,rgba(0,201,138,.08),rgba(0,170,255,.05),rgba(0,201,138,.08));}
+.mq-row:first-child{border-bottom:1px solid var(--gl);}
+.mq-track{display:flex;white-space:nowrap;animation:mq 25s linear infinite;}
+.mq-track.rev{animation-direction:reverse;animation-duration:32s;}
+.mi{font-family:var(--coro);font-size:18px;font-style:italic;font-weight:600;color:var(--g);padding:0 28px;display:inline-flex;align-items:center;gap:12px;opacity:.75;}
+.mi::after{content:'◆';font-style:normal;font-size:8px;opacity:.5;}
+.mi2{color:var(--blue);}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ═══ SECTION SHELL ══════════════════════════════════ */
+.sec{position:relative;z-index:2;padding:100px 60px;}
+.sec-in{max-width:1280px;margin:0 auto;}
+.stag{display:inline-flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--g);margin-bottom:12px;}
+.stag::before,.stag::after{content:'';width:28px;height:1px;background:var(--g);}
+.sh{font-family:var(--bebas);font-size:clamp(44px,5vw,68px);letter-spacing:3px;line-height:1;margin-bottom:56px;}
+.sh em{color:var(--g);font-style:normal;}
+
+/* ═══ SKILLS ══════════════════════════════════════════ */
+#skills{background:var(--bg2);border-top:1px solid var(--gl);border-bottom:1px solid var(--gl);}
+.sk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--gl);}
+.sk{background:var(--bg2);padding:32px 28px;position:relative;overflow:hidden;transition:background .3s;opacity:0;transform:translateY(16px);}
+.sk.on{opacity:1;transform:none;transition:opacity .5s,transform .5s,background .3s;}
+.sk::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gd),transparent 55%);opacity:0;transition:opacity .3s;}
+.sk:hover{background:rgba(0,201,138,.04);}
+.sk:hover::before{opacity:1;}
+.sk-n{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:14px;}
+.sk-i{font-size:24px;margin-bottom:12px;}
+.sk-bg{font-family:var(--bebas);font-size:64px;position:absolute;top:8px;right:14px;color:rgba(0,201,138,.05);line-height:1;transition:color .3s;}
+.sk:hover .sk-bg{color:rgba(0,201,138,.1);}
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{font-size:9.5px;color:var(--muted);background:var(--faint);border:1px solid rgba(255,255,255,.07);padding:3px 9px;transition:all .2s;}
+.sk:hover .tag{border-color:rgba(0,201,138,.25);color:var(--text);}
+
+/* ═══ EXPERIENCE ══════════════════════════════════════ */
+.exp-wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--gl);border:1px solid var(--gl);}
+.ec{background:var(--bg);padding:44px 40px;position:relative;overflow:hidden;opacity:0;transform:translateX(-18px);}
+.ec:nth-child(even){transform:translateX(18px);}
+.ec.on{opacity:1;transform:none;transition:opacity .6s,transform .6s;}
+.ec-bar{position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--g),var(--blue));transform:scaleY(0);transform-origin:top;transition:transform .6s .3s;}
+.ec.on .ec-bar{transform:scaleY(1);}
+.ec-date{font-size:9px;color:var(--g);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;}
+.ec-role{font-family:var(--bebas);font-size:26px;letter-spacing:2px;margin-bottom:4px;}
+.ec-co{font-family:var(--coro);font-style:italic;font-size:14px;color:var(--muted);margin-bottom:22px;}
+.ec-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.ec-list li{font-size:11px;color:var(--muted);line-height:1.8;display:flex;gap:10px;}
+.ec-list li::before{content:'›';color:var(--g);flex-shrink:0;font-size:14px;line-height:1.5;}
+
+/* ═══ PROJECTS ════════════════════════════════════════ */
+#projects{background:var(--bg2);border-top:1px solid var(--gl);border-bottom:1px solid var(--gl);}
+.pj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.pj{background:var(--bg);border:1px solid var(--gl);padding:32px 28px;position:relative;overflow:hidden;transition:border-color .3s;opacity:0;transform:translateY(24px);}
+.pj.on{opacity:1;transform:none;transition:opacity .5s,transform .5s,border-color .3s;}
+.pj:hover{border-color:rgba(0,201,138,.5);transform:translateY(-8px)!important;box-shadow:0 32px 64px rgba(0,0,0,.6),0 0 48px rgba(0,201,138,.07);}
+.pj-glow{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(var(--gd),transparent 70%);top:-50px;right:-50px;opacity:0;transition:opacity .4s;}
+.pj:hover .pj-glow{opacity:1;}
+.pj-num{font-family:var(--bebas);font-size:60px;position:absolute;top:8px;right:16px;color:rgba(0,201,138,.06);line-height:1;}
+.pj-cat{font-size:9px;color:var(--blue);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;}
+.pj-name{font-family:var(--coro);font-size:19px;font-weight:600;margin-bottom:10px;line-height:1.3;}
+.pj-desc{font-size:11px;color:var(--muted);line-height:1.85;margin-bottom:18px;}
+.pj-stack{display:flex;flex-wrap:wrap;gap:5px;}
+.ptag{font-size:9px;color:var(--g);background:var(--gd);border:1px solid rgba(0,201,138,.2);padding:2px 8px;letter-spacing:.06em;}
+
+/* ═══ STACK EXPERTISE BAR ════════════════════════════ */
+#stack{background:var(--bg);}
+.bars-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px 80px;}
+.bar-item{opacity:0;transform:translateX(-16px);}
+.bar-item.on{opacity:1;transform:none;transition:opacity .5s,transform .5s;}
+.bar-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.bar-lbl{font-size:11px;letter-spacing:.08em;color:var(--text);}
+.bar-pct{font-size:11px;color:var(--g);}
+.bar-track{height:3px;background:var(--faint);border:1px solid var(--gl);position:relative;overflow:hidden;}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--g),var(--blue));width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1);}
+
+/* ═══ CONTACT ═════════════════════════════════════════ */
+.ct-wrap{display:grid;grid-template-columns:1fr 1px 1fr;gap:0;border:1px solid var(--gl);}
+.ct-div{background:linear-gradient(to bottom,transparent,var(--gl) 20%,var(--gl) 80%,transparent);}
+.ct-l{padding:60px 56px;background:var(--bg);}
+.ct-r{padding:60px 56px;background:var(--bg2);}
+.ct-email{font-family:var(--bebas);font-size:clamp(22px,2.8vw,38px);letter-spacing:3px;color:var(--g);text-decoration:none;display:block;margin-bottom:36px;transition:opacity .2s;text-shadow:0 0 40px rgba(0,201,138,.3);}
+.ct-email:hover{opacity:.7;}
+.ct-links{display:flex;flex-direction:column;gap:10px;}
+.ct-link{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--gl);color:var(--muted);text-decoration:none;font-size:11px;transition:all .2s;}
+.ct-link:hover{border-color:rgba(0,201,138,.45);color:var(--g);background:var(--gd);}
+.ct-ico{font-size:16px;}
+.ct-ll{font-size:10px;color:var(--text);display:block;margin-bottom:2px;letter-spacing:.1em;text-transform:uppercase;}
+.fl{font-size:10px;color:var(--g);letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:7px;}
+.fg{margin-bottom:16px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fi{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--gl);color:var(--text);padding:12px 13px;font-family:var(--mono);font-size:11px;outline:none;transition:border-color .2s;}
+.fi:focus{border-color:rgba(0,201,138,.5);}
+.fi::placeholder{color:rgba(226,240,255,.15);}
+textarea.fi{resize:none;height:90px;}
+.fsub{width:100%;background:var(--g);color:var(--bg);border:none;padding:14px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:none;transition:all .2s;}
+.fsub:hover{background:var(--g2);box-shadow:0 12px 32px var(--gg);}
+
+/* ═══ FOOTER ══════════════════════════════════════════ */
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:28px 60px;border-top:1px solid var(--gl);}
+.flogo{font-family:var(--bebas);font-size:20px;letter-spacing:3px;color:var(--g);}
+.fcopy{font-size:9px;color:var(--muted);letter-spacing:.12em;}
+
+/* ═══ REVEAL ══════════════════════════════════════════ */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s;}
+.rev.on{opacity:1;transform:none;}
+@keyframes up{to{opacity:1;transform:none}}
+[style*="animation"]{opacity:0;}
+
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr;}.hero-div,.hero-r{display:none;}
+  .sk-grid{grid-template-columns:repeat(2,1fr);}
+  .pj-grid{grid-template-columns:repeat(2,1fr);}
+  .exp-wrap{grid-template-columns:1fr;}
+  .ct-wrap{grid-template-columns:1fr;}.ct-div{display:none;}
+  .bars-wrap{grid-template-columns:1fr;}
+}
+@media(max-width:680px){
+  nav{padding:0 20px;}.nl{display:none;}
+  .sec,.hero-l{padding-left:24px;padding-right:24px;}
+  .sk-grid,.pj-grid{grid-template-columns:1fr;}
+  footer{padding:20px 24px;flex-direction:column;gap:6px;}
+  .fr{grid-template-columns:1fr;}
+  .ct-l,.ct-r{padding:36px 24px;}
+}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="dot"></div>
+<div id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">MK.</a>
+  <div class="nav-c">
+    <div class="nl">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#stack">Expertise</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://linkedin.com/in/mohibkhan6" target="_blank" class="nb">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:mohib6811@gmail.com" class="nb fill">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="badge"><div class="bpulse"></div>Open to New Projects</div>
+    <h1 class="hname">MOHIB<span>KHAN.</span></h1>
+    <p class="hsub">Senior AI/ML Engineer · Generative AI Specialist</p>
+    <p class="hdesc">I architect and ship production-grade AI systems for enterprise — LLMs, RAG pipelines, agentic workflows, fine-tuned models. Not demos. Real products used daily by thousands. Currently leading AI delivery for US clients at H2O Labs.</p>
+    <div class="hbtns">
+      <a href="#projects" class="hbtn hbtn-g"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>View Work</a>
+      <a href="#contact" class="hbtn hbtn-o">Get in Touch</a>
+      <a href="https://linkedin.com/in/mohibkhan6" target="_blank" class="hbtn hbtn-li">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <div class="hero-div"></div>
+  <div class="hero-r">
+    <div class="rings-wrap">
+      <div class="rr"></div><div class="rr"></div><div class="rr"></div><div class="rr"></div>
+      <div class="center-orb">AI</div>
+    </div>
+    <div class="term">
+      <div class="term-bar">
+        <div class="td" style="background:#ff5f57"></div>
+        <div class="td" style="background:#ffbd2e"></div>
+        <div class="td" style="background:#28c840"></div>
+        <span class="tl">mohib@ai-lab ~ %</span>
+      </div>
+      <div class="term-body">
+        <span class="tp">❯ </span><span class="tc">cat expertise.json</span><br>
+        <span class="to tg">→ LLM Fine-Tuning (LoRA / PEFT / QLoRA)</span>
+        <span class="to tg">→ Agentic AI · LangGraph · AutoGen</span>
+        <span class="to tg">→ RAG Pipelines at Enterprise Scale</span>
+        <span class="to tb">→ Azure Foundry · AKS · GCP · AWS</span>
+        <span class="to tb">→ MLOps · CI/CD · Kubernetes</span><br>
+        <span class="tp">❯ </span><span class="tc">ping clients --us-enterprise</span><br>
+        <span class="to tg">5 active · 60% ops time saved ✓</span><br>
+        <span class="tp">❯ </span><span class="tc">status</span><br>
+        <span class="to tg">Available · Remote-first <span class="cur"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq">
+  <div class="mq-row">
+    <div class="mq-track">
+      <span class="mi">LangChain</span><span class="mi">LangGraph</span><span class="mi">RAG Pipelines</span><span class="mi">LLM Fine-Tuning</span><span class="mi">Azure Foundry</span><span class="mi">Multi-Agent AI</span><span class="mi">Pinecone</span><span class="mi">FastAPI</span><span class="mi">Hugging Face</span><span class="mi">Kubernetes</span><span class="mi">Prompt Engineering</span><span class="mi">PEFT</span><span class="mi">QLoRA</span>
+      <span class="mi">LangChain</span><span class="mi">LangGraph</span><span class="mi">RAG Pipelines</span><span class="mi">LLM Fine-Tuning</span><span class="mi">Azure Foundry</span><span class="mi">Multi-Agent AI</span><span class="mi">Pinecone</span><span class="mi">FastAPI</span><span class="mi">Hugging Face</span><span class="mi">Kubernetes</span><span class="mi">Prompt Engineering</span><span class="mi">PEFT</span><span class="mi">QLoRA</span>
+    </div>
+  </div>
+  <div class="mq-row">
+    <div class="mq-track rev">
+      <span class="mi mi2">MLOps</span><span class="mi mi2">ChromaDB</span><span class="mi mi2">Weaviate</span><span class="mi mi2">TensorFlow</span><span class="mi mi2">PyTorch</span><span class="mi mi2">Docker</span><span class="mi mi2">n8n</span><span class="mi mi2">Databricks</span><span class="mi mi2">PySpark</span><span class="mi mi2">OpenAI API</span><span class="mi mi2">ElevenLabs</span><span class="mi mi2">CAMEL</span><span class="mi mi2">AutoGen</span>
+      <span class="mi mi2">MLOps</span><span class="mi mi2">ChromaDB</span><span class="mi mi2">Weaviate</span><span class="mi mi2">TensorFlow</span><span class="mi mi2">PyTorch</span><span class="mi mi2">Docker</span><span class="mi mi2">n8n</span><span class="mi mi2">Databricks</span><span class="mi mi2">PySpark</span><span class="mi mi2">OpenAI API</span><span class="mi mi2">ElevenLabs</span><span class="mi mi2">CAMEL</span><span class="mi mi2">AutoGen</span>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sec-in">
+    <div class="stag">Technical Arsenal</div>
+    <h2 class="sh">WHAT I <em>BUILD</em> WITH</h2>
+    <div class="sk-grid">
+      <div class="sk"><div class="sk-bg">01</div><div class="sk-i">🧠</div><div class="sk-n">Core AI & LLMs</div><div class="tags"><span class="tag">LangChain</span><span class="tag">LangGraph</span><span class="tag">LlamaIndex</span><span class="tag">OpenAI API</span><span class="tag">Anthropic API</span><span class="tag">Gemini</span><span class="tag">Hugging Face</span><span class="tag">CAMEL</span><span class="tag">AutoGen</span><span class="tag">CrewAI</span></div></div>
+      <div class="sk"><div class="sk-bg">02</div><div class="sk-i">⚙️</div><div class="sk-n">Fine-Tuning & Training</div><div class="tags"><span class="tag">LoRA</span><span class="tag">QLoRA</span><span class="tag">PEFT</span><span class="tag">DPO</span><span class="tag">RLHF</span><span class="tag">SFT</span><span class="tag">Unsloth</span><span class="tag">TRL</span><span class="tag">DeepSpeed</span><span class="tag">Flash Attention</span></div></div>
+      <div class="sk"><div class="sk-bg">03</div><div class="sk-i">🗄️</div><div class="sk-n">Vector & Retrieval</div><div class="tags"><span class="tag">Pinecone</span><span class="tag">ChromaDB</span><span class="tag">FAISS</span><span class="tag">Weaviate</span><span class="tag">Milvus</span><span class="tag">Qdrant</span><span class="tag">pgvector</span><span class="tag">Reranking</span><span class="tag">HyDE</span></div></div>
+      <div class="sk"><div class="sk-bg">04</div><div class="sk-i">☁️</div><div class="sk-n">Cloud & MLOps</div><div class="tags"><span class="tag">Azure Foundry</span><span class="tag">AKS</span><span class="tag">Azure DevOps</span><span class="tag">GCP Vertex AI</span><span class="tag">AWS SageMaker</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">MLflow</span><span class="tag">Weights & Biases</span></div></div>
+      <div class="sk"><div class="sk-bg">05</div><div class="sk-i">⚡</div><div class="sk-n">Backend & APIs</div><div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">GraphQL</span><span class="tag">MongoDB</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span></div></div>
+      <div class="sk"><div class="sk-bg">06</div><div class="sk-i">📊</div><div class="sk-n">Data & Pipelines</div><div class="tags"><span class="tag">Databricks</span><span class="tag">PySpark</span><span class="tag">Azure Data Factory</span><span class="tag">Kafka</span><span class="tag">Airflow</span><span class="tag">Pandas</span><span class="tag">dbt</span></div></div>
+      <div class="sk"><div class="sk-bg">07</div><div class="sk-i">🤖</div><div class="sk-n">Automation & Voice</div><div class="tags"><span class="tag">n8n</span><span class="tag">Make</span><span class="tag">ElevenLabs</span><span class="tag">Whisper</span><span class="tag">Voice AI</span><span class="tag">Low-Code Workflows</span><span class="tag">Zapier</span></div></div>
+      <div class="sk"><div class="sk-bg">08</div><div class="sk-i">🎯</div><div class="sk-n">Evaluation & Safety</div><div class="tags"><span class="tag">RAGAS</span><span class="tag">LangSmith</span><span class="tag">Evals</span><span class="tag">Guardrails AI</span><span class="tag">LLM Monitoring</span><span class="tag">Prompt Injection Defense</span></div></div>
+      <div class="sk"><div class="sk-bg">09</div><div class="sk-i">🖼️</div><div class="sk-n">Multimodal AI</div><div class="tags"><span class="tag">GPT-4V</span><span class="tag">GPT-4o</span><span class="tag">Gemini Vision</span><span class="tag">CLIP</span><span class="tag">DALL·E 3</span><span class="tag">Stable Diffusion</span><span class="tag">ControlNet</span><span class="tag">Image Embeddings</span><span class="tag">OCR Pipelines</span></div></div>
+      <div class="sk"><div class="sk-bg">10</div><div class="sk-i">🕸️</div><div class="sk-n">Graph & Advanced RAG</div><div class="tags"><span class="tag">Neo4j</span><span class="tag">GraphRAG</span><span class="tag">Microsoft GraphRAG</span><span class="tag">Knowledge Graphs</span><span class="tag">Cypher</span><span class="tag">Graph Embeddings</span><span class="tag">Entity Extraction</span><span class="tag">Hybrid Search</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="sec-in">
+    <div class="stag">Journey</div>
+    <h2 class="sh">WHERE I'VE <em>SHIPPED</em></h2>
+    <div class="exp-wrap">
+      <div class="ec">
+        <div class="ec-bar"></div>
+        <div class="ec-role">FULL STACK DEV & AI ENGINEER</div>
+        <div class="ec-co">H2O Labs · Team Lead</div>
+        <ul class="ec-list">
+          <li>Leading AI delivery for 5+ US enterprise clients — full lifecycle from model selection to production monitoring.</li>
+          <li>Fine-tuned LLMs with LoRA/PEFT on Azure Foundry; achieved up to 40% accuracy improvement over baseline.</li>
+          <li>Built agentic workflows with LangChain & LangGraph — tool-calling, memory, multi-step reasoning in production.</li>
+          <li>Shipped RAG document chatbot (React + FastAPI + Pinecone), cutting search time from minutes to seconds.</li>
+          <li>Reduced client manual processing time by 60%+ through generative AI automation pipelines.</li>
+          <li>CI/CD and monitoring via Azure DevOps, Kubernetes (AKS), and GitHub Actions.</li>
+        </ul>
+      </div>
+      <div class="ec">
+        <div class="ec-bar"></div>
+        <div class="ec-role">SOFTWARE ENGINEER</div>
+        <div class="ec-co">Brio (Turing)</div>
+        <ul class="ec-list">
+          <li>Built full-stack web apps with React, Node.js, Express, MongoDB — containerized with Docker.</li>
+          <li>Built a Manus AI-style deep search & coding platform using Firecrawl and REST APIs.</li>
+          <li>Implemented multi-agent orchestration with CAMEL and AutoGen connected to backend services.</li>
+          <li>Owned MLOps infrastructure — deployment, versioning, rollback, and monitoring end-to-end.</li>
+          <li>Contributed to training data quality pipelines for OpenAI and Google Gemini projects.</li>
+        </ul>
+      </div>
+      <div class="ec">
+        <div class="ec-bar"></div>
+        <div class="ec-role">TEACHING ASSISTANT — GENERATIVE AI</div>
+        <div class="ec-co">University of Central Punjab</div>
+        <ul class="ec-list">
+          <li>Mentoring the next generation of AI engineers in generative AI fundamentals and applied LLM engineering.</li>
+          <li>Designing labs and practical exercises around RAG, fine-tuning, and prompt engineering.</li>
+        </ul>
+      </div>
+      <div class="ec" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:52px 40px;">
+        <div style="font-family:var(--bebas);font-size:56px;letter-spacing:4px;color:var(--g);line-height:1;text-shadow:0 0 40px rgba(0,201,138,.3)">B.Sc.</div>
+        <div style="font-family:var(--coro);font-size:18px;font-style:italic;color:var(--text)">Computer Science</div>
+        <div style="width:40px;height:1px;background:linear-gradient(90deg,var(--g),var(--blue))"></div>
+        <div style="font-size:11px;color:var(--muted)">University of Central Punjab</div>
+        <div style="font-size:9px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase">Lahore, Pakistan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="sec-in">
+    <div class="stag">Selected Work</div>
+    <h2 class="sh">THINGS I'VE <em>BUILT</em></h2>
+    <div class="pj-grid">
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">01</div>
+        <div class="pj-cat">RAG · Enterprise</div>
+        <div class="pj-name">RAG Document Intelligence Platform</div>
+        <div class="pj-desc">Enterprise document QA system — users ask in plain English, get precise answers from internal docs. HyDE retrieval, reranking, streaming responses with source citations.</div>
+        <div class="pj-stack"><span class="ptag">React</span><span class="ptag">FastAPI</span><span class="ptag">LangChain</span><span class="ptag">Pinecone</span><span class="ptag">HyDE</span><span class="ptag">Docker</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">02</div>
+        <div class="pj-cat">Fine-Tuning · Azure</div>
+        <div class="pj-name">LLM Fine-Tuning & Evaluation Portal</div>
+        <div class="pj-desc">Internal platform for LoRA/QLoRA fine-tuning on enterprise datasets. Dashboard tracks training loss, eval metrics (ROUGE, BLEU, RAGAS), and A/B comparison between model versions.</div>
+        <div class="pj-stack"><span class="ptag">Python</span><span class="ptag">Azure Foundry</span><span class="ptag">LoRA/QLoRA</span><span class="ptag">W&B</span><span class="ptag">React</span><span class="ptag">RAGAS</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">03</div>
+        <div class="pj-cat">Agentic AI · LangGraph</div>
+        <div class="pj-name">Multi-Agent Research & Analysis Engine</div>
+        <div class="pj-desc">LangGraph-powered multi-agent system where specialized agents collaborate — one searches, one synthesizes, one fact-checks — producing structured research reports with citations.</div>
+        <div class="pj-stack"><span class="ptag">LangGraph</span><span class="ptag">FastAPI</span><span class="ptag">Tavily</span><span class="ptag">GPT-4o</span><span class="ptag">Redis</span><span class="ptag">React</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">04</div>
+        <div class="pj-cat">Voice AI · ElevenLabs</div>
+        <div class="pj-name">AI Voice Customer Support Agent</div>
+        <div class="pj-desc">End-to-end voice AI agent with speech-to-text (Whisper), LLM reasoning layer, and ElevenLabs TTS. Handles tier-1 support calls, escalates edge cases, and logs structured summaries.</div>
+        <div class="pj-stack"><span class="ptag">Whisper</span><span class="ptag">ElevenLabs</span><span class="ptag">LangChain</span><span class="ptag">FastAPI</span><span class="ptag">Twilio</span><span class="ptag">MongoDB</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">05</div>
+        <div class="pj-cat">Automation · n8n</div>
+        <div class="pj-name">Intelligent Workflow Automation Engine</div>
+        <div class="pj-desc">AI-triggered business process automation connecting LLM decisions to cloud APIs, CRMs, and databases. Reduced manual ops by 60%+ for enterprise clients across 3 industries.</div>
+        <div class="pj-stack"><span class="ptag">n8n</span><span class="ptag">Make</span><span class="ptag">Python</span><span class="ptag">OpenAI</span><span class="ptag">REST APIs</span><span class="ptag">Docker</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">06</div>
+        <div class="pj-cat">Deep Search · Multi-Agent</div>
+        <div class="pj-name">Deep Search & Coding Platform</div>
+        <div class="pj-desc">Manus AI-style platform: orchestrates agents to crawl the web, extract structured data, write and execute code, and return verified answers — all in one streaming interface.</div>
+        <div class="pj-stack"><span class="ptag">CAMEL</span><span class="ptag">AutoGen</span><span class="ptag">Firecrawl</span><span class="ptag">MongoDB</span><span class="ptag">Docker</span><span class="ptag">React</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">07</div>
+        <div class="pj-cat">Data · Databricks</div>
+        <div class="pj-name">Enterprise AI Data Pipeline</div>
+        <div class="pj-desc">Scalable ETL pipeline on Databricks + PySpark for ingesting, cleaning, and embedding millions of enterprise documents daily — feeding downstream RAG and fine-tuning workflows.</div>
+        <div class="pj-stack"><span class="ptag">Databricks</span><span class="ptag">PySpark</span><span class="ptag">Azure Data Factory</span><span class="ptag">Delta Lake</span><span class="ptag">MLflow</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">08</div>
+        <div class="pj-cat">Evaluation · Safety</div>
+        <div class="pj-name">LLM Observability & Guardrails System</div>
+        <div class="pj-desc">Production monitoring system for LLM apps — tracks hallucination rates, latency, cost, and token usage. Integrates Guardrails AI for prompt injection defense and output validation.</div>
+        <div class="pj-stack"><span class="ptag">LangSmith</span><span class="ptag">RAGAS</span><span class="ptag">Guardrails AI</span><span class="ptag">Grafana</span><span class="ptag">FastAPI</span><span class="ptag">PostgreSQL</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">09</div>
+        <div class="pj-cat">Full Stack · OpenAI</div>
+        <div class="pj-name">AI-Powered Content & Task Platform</div>
+        <div class="pj-desc">Full-stack productivity suite combining AI content generation, task prioritization, and team collaboration. React frontend, Node.js gateway, Python AI microservice with LangChain agents.</div>
+        <div class="pj-stack"><span class="ptag">React</span><span class="ptag">Node.js</span><span class="ptag">GPT-4o</span><span class="ptag">LangChain</span><span class="ptag">MongoDB</span><span class="ptag">Docker</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">10</div>
+        <div class="pj-cat">Multimodal · GraphRAG</div>
+        <div class="pj-name">GraphRAG Knowledge Intelligence System</div>
+        <div class="pj-desc">Hybrid RAG system combining Neo4j knowledge graphs with vector search. Entity extraction builds relationship graphs; GraphRAG traversal finds context that flat vector search misses entirely.</div>
+        <div class="pj-stack"><span class="ptag">Neo4j</span><span class="ptag">GraphRAG</span><span class="ptag">LangChain</span><span class="ptag">GPT-4o</span><span class="ptag">Cypher</span><span class="ptag">FastAPI</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">11</div>
+        <div class="pj-cat">Multimodal · Vision AI</div>
+        <div class="pj-name">Multimodal Document Extraction Pipeline</div>
+        <div class="pj-desc">GPT-4V + OCR pipeline that processes PDFs, invoices, contracts, and scanned images — extracting structured data, tables, and key entities with 95%+ accuracy at enterprise scale.</div>
+        <div class="pj-stack"><span class="ptag">GPT-4V</span><span class="ptag">CLIP</span><span class="ptag">OCR</span><span class="ptag">FastAPI</span><span class="ptag">Azure Blob</span><span class="ptag">PostgreSQL</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">12</div>
+        <div class="pj-cat">LLM ETL · Data</div>
+        <div class="pj-name">LLM-Powered Intelligent ETL Engine</div>
+        <div class="pj-desc">AI-native ETL pipeline that uses LLMs to understand, clean, and transform messy unstructured data into structured formats — handling schema inference, deduplication, and anomaly detection automatically.</div>
+        <div class="pj-stack"><span class="ptag">Python</span><span class="ptag">LangChain</span><span class="ptag">Databricks</span><span class="ptag">PySpark</span><span class="ptag">Airflow</span><span class="ptag">Delta Lake</span></div>
+      </div>
+
+      <div class="pj">
+        <div class="pj-glow"></div><div class="pj-num">13</div>
+        <div class="pj-cat">AI Coding · Developer Tools</div>
+        <div class="pj-name">AI Coding Assistant (Copilot-style)</div>
+        <div class="pj-desc">Custom AI coding assistant with codebase-aware RAG — indexes your entire repo, understands project conventions, and generates context-aware completions, refactors, and test cases via a VS Code extension.</div>
+        <div class="pj-stack"><span class="ptag">LangChain</span><span class="ptag">Tree-sitter</span><span class="ptag">CodeBERT</span><span class="ptag">FastAPI</span><span class="ptag">ChromaDB</span><span class="ptag">VS Code API</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<section class="sec" id="stack">
+  <div class="sec-in">
+    <div class="stag">Proficiency</div>
+    <h2 class="sh">EXPERTISE <em>DEPTH</em></h2>
+    <div class="bars-wrap">
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">LLM Fine-Tuning (LoRA/PEFT/QLoRA)</span><span class="bar-pct">95%</span></div><div class="bar-track"><div class="bar-fill" data-w="95"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">RAG Pipeline Design</span><span class="bar-pct">96%</span></div><div class="bar-track"><div class="bar-fill" data-w="96"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">Agentic AI (LangGraph / AutoGen)</span><span class="bar-pct">92%</span></div><div class="bar-track"><div class="bar-fill" data-w="92"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">Azure Cloud & MLOps</span><span class="bar-pct">90%</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">Python / FastAPI / Backend</span><span class="bar-pct">93%</span></div><div class="bar-track"><div class="bar-fill" data-w="93"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">Vector Databases</span><span class="bar-pct">91%</span></div><div class="bar-track"><div class="bar-fill" data-w="91"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">Prompt Engineering at Scale</span><span class="bar-pct">94%</span></div><div class="bar-track"><div class="bar-fill" data-w="94"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">Docker / Kubernetes / CI/CD</span><span class="bar-pct">88%</span></div><div class="bar-track"><div class="bar-fill" data-w="88"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">Multimodal AI (GPT-4V / Vision)</span><span class="bar-pct">87%</span></div><div class="bar-track"><div class="bar-fill" data-w="87"></div></div></div>
+      <div class="bar-item"><div class="bar-top"><span class="bar-lbl">Graph RAG (Neo4j / GraphRAG)</span><span class="bar-pct">85%</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="sec-in">
+    <div class="stag">Let's Work</div>
+    <h2 class="sh">GOT A HARD <em>AI PROBLEM?</em></h2>
+    <div class="ct-wrap">
+      <div class="ct-l rev">
+        <a href="mailto:mohib6811@gmail.com" class="ct-email">MOHIB6811@GMAIL.COM</a>
+        <div class="ct-links">
+          <a href="https://linkedin.com/in/mohibkhan6" target="_blank" class="ct-link"><span class="ct-ico">💼</span><div><span class="ct-ll">LinkedIn</span>linkedin.com/in/mohibkhan6</div></a>
+          <a href="tel:+923252936398" class="ct-link"><span class="ct-ico">📞</span><div><span class="ct-ll">Phone</span>0325 2936398</div></a>
+          <div class="ct-link"><span class="ct-ico">📍</span><div><span class="ct-ll">Location</span>Lahore, Pakistan · Remote-first</div></div>
+        </div>
+      </div>
+      <div class="ct-div"></div>
+      <div class="ct-r rev" style="transition-delay:.1s">
+        <div class="fr">
+          <div class="fg"><label class="fl">Name</label><input type="text" class="fi" placeholder="Jane Smith"></div>
+          <div class="fg"><label class="fl">Email</label><input type="email" class="fi" placeholder="jane@company.com"></div>
+        </div>
+        <div class="fg"><label class="fl">Company</label><input type="text" class="fi" placeholder="Acme Corp"></div>
+        <div class="fg"><label class="fl">What do you need?</label><textarea class="fi" placeholder="Tell me about your AI challenge..."></textarea></div>
+        <button class="fsub" onclick="send(this)">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">MK.</div>
+  <div class="fcopy">© 2025 MOHIB KHAN · AI/ML ENGINEER · LAHORE, PAKISTAN</div>
+</footer>
+
+<script>
+/* ── CURSOR ─────────────────────────────────── */
+const dot=document.getElementById('dot'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.sk,.pj').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{dot.style.width='16px';dot.style.height='16px';ring.style.width='52px';ring.style.height='52px';ring.style.opacity='.8';});
+  el.addEventListener('mouseleave',()=>{dot.style.width='8px';dot.style.height='8px';ring.style.width='32px';ring.style.height='32px';ring.style.opacity='.5';});
+});
+
+/* ── CANVAS PARTICLE NET ─────────────────────── */
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let W,H;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+
+const N=100;
+const pts=Array.from({length:N},()=>({
+  x:Math.random()*2000,y:Math.random()*1200,
+  vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,
+  r:Math.random()*1.6+.3,a:Math.random()*.35+.05,
+  hue:Math.random()>.7?180:155
+}));
+
+const floaters=[
+  {x:150,y:180,vx:.5,vy:.3,label:'RAG'},
+  {x:900,y:100,vx:-.4,vy:.4,label:'LoRA'},
+  {x:1500,y:250,vx:.3,vy:-.35,label:'PEFT'},
+  {x:300,y:650,vx:-.4,vy:-.3,label:'GPT-4o'},
+  {x:1200,y:550,vx:.35,vy:.35,label:'AKS'},
+  {x:700,y:850,vx:.45,vy:-.4,label:'LangGraph'},
+  {x:1700,y:700,vx:-.3,vy:.4,label:'Pinecone'},
+  {x:500,y:400,vx:.3,vy:.5,label:'RAGAS'},
+];
+
+function frame(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${p.hue},100%,55%,${p.a})`;ctx.fill();
+  });
+  for(let i=0;i<N;i++){
+    for(let j=i+1;j<N;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.hypot(dx,dy);
+      if(d<140){
+        ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(0,201,138,${.09*(1-d/140)})`;ctx.lineWidth=.5;ctx.stroke();
+      }
+    }
+  }
+  floaters.forEach(f=>{
+    f.x+=f.vx;f.y+=f.vy;
+    if(f.x<0||f.x>W)f.vx*=-1;if(f.y<0||f.y>H)f.vy*=-1;
+    ctx.beginPath();ctx.arc(f.x,f.y,3.5,0,Math.PI*2);ctx.fillStyle='rgba(0,201,138,.45)';ctx.fill();
+    ctx.beginPath();ctx.arc(f.x,f.y,8,0,Math.PI*2);ctx.strokeStyle='rgba(0,201,138,.1)';ctx.lineWidth=1;ctx.stroke();
+    ctx.font='10px JetBrains Mono,monospace';ctx.fillStyle='rgba(0,201,138,.2)';ctx.fillText(f.label,f.x+12,f.y+4);
+  });
+  requestAnimationFrame(frame);
+}
+frame();
+
+/* ── SCROLL OBSERVER ────────────────────────── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('on');
+      // animate bars
+      e.target.querySelectorAll&&e.target.querySelectorAll('.bar-fill').forEach(b=>{
+        setTimeout(()=>b.style.width=b.dataset.w+'%',100);
+      });
+    }
+  });
+},{threshold:.1});
+document.querySelectorAll('.rev,.sk,.ec,.pj,.bar-item').forEach(el=>obs.observe(el));
+// also observe bars section
+document.querySelectorAll('#stack').forEach(el=>obs.observe(el));
+
+/* ── STAGGER DELAYS ─────────────────────────── */
+document.querySelectorAll('.sk').forEach((el,i)=>el.style.transitionDelay=(i*.07)+'s');
+document.querySelectorAll('.pj').forEach((el,i)=>el.style.transitionDelay=(i*.06)+'s');
+document.querySelectorAll('.ec').forEach((el,i)=>el.style.transitionDelay=(i*.1)+'s');
+document.querySelectorAll('.bar-item').forEach((el,i)=>el.style.transitionDelay=(i*.08)+'s');
+
+/* ── NAV HIGHLIGHT ──────────────────────────── */
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nl a');
+addEventListener('scroll',()=>{
+  let cur='';secs.forEach(s=>{if(scrollY>=s.offsetTop-150)cur=s.id;});
+  nls.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--g)':'';});
+});
+
+/* ── FORM ───────────────────────────────────── */
+function send(btn){btn.textContent='Sent ✓';btn.style.background='var(--g2)';setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='';},3000);}
+</script>
+</body>
+</html>
